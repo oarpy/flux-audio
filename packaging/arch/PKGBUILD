@@ -10,8 +10,8 @@ depends=('gcc-libs' 'glibc' 'libpipewire' 'pipewire')
 makedepends=('cargo' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-# Refresh with `updpkgsums` once the tag is published
-sha256sums=('SKIP')
+# Refresh with `updpkgsums` on every release
+sha256sums=('83afebb9f946df9c21a568b5c879b2de8d31eaf18aa8b07912bd74ed19136a5b')
 
 prepare() {
   cd "$pkgname-$pkgver"
