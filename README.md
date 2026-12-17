@@ -4,6 +4,13 @@ A small PipeWire audio processor for the [Flux](https://github.com/oarpy/flux) s
 
 It creates a virtual output called **Flux** (`flux_sink`), processes everything sent to it and plays the result on your real output device. The shell talks to it over a local socket, so changing a setting is instant.
 
+<p align="center">
+  <img src="docs/overview.svg" alt="Apps play into the Flux sink, flux_output runs the equalizer, the stereo tools, the compressor and the limiter and plays on the default output, while voice chat apps go straight to the device; below, the response of the ten-band equalizer for the gains 4 3 1 0 -1 -2 0 2 3 2" width="860">
+</p>
+
+The equalizer curve is computed with the daemon's own filters at 48 kHz: ten peaking filters with
+a Q of 1, in series, so neighbouring bands add up.
+
 ## Features
 
 - 10-band equalizer (32 Hz to 16 kHz, peaking filters, Q 1)
